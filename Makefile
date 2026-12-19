@@ -1,4 +1,3 @@
-# Pacman (C11 + SDL2)
 CC      ?= cc
 STD     := -std=c11
 WARN    := -Wall -Wextra -Wpedantic -Wshadow
