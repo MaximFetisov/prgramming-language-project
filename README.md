@@ -80,4 +80,3 @@ pacman/
 ## Документация
 
 - [docs/DESIGN.md](docs/DESIGN.md) — описание архитектуры, конечных автоматов, BFS и стратегий противников.
-- [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md) — сценарий видеодемонстрации.
