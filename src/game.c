@@ -264,7 +264,7 @@ void game_input(Game *g, const GameInput *in)
 {
     switch (g->state) {
     case GS_MENU:
-        if (in->confirm) start_round(g);
+        if (in->confirm) { g->score = 0; start_round(g); }
         if (in->back) g->quit = true;
         break;
     case GS_READY:
