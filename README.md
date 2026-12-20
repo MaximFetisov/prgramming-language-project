@@ -99,6 +99,9 @@ pacman/
 
 Логика игры (`game.c`) отделена от графической части и не зависит от SDL2, поэтому тестируется без окна.
 
+## Демонстрация проекта
+[Посмотреть видео демонстрации Pacman (Google Drive)](https://drive.google.com/file/d/1KVDPxcsqZcQ6Ay9aLaxZftUXsquEWeEC/view?usp=drivesdk)
+
 ## Документация
 
 <<<<<<< Updated upstream
