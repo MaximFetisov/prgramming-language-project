@@ -12,18 +12,18 @@
 #define PACMAN_MOUTH_MAX  0.65f
 #define PACMAN_ANIM_SPEED 7.0f
 
-static const SDL_Color C_BLACK  = {   0,   0,   0, 255 };
+static const SDL_Color C_BLACK  = { 0, 0, 0, 255 };
 static const SDL_Color C_WHITE  = { 255, 255, 255, 255 };
-static const SDL_Color C_YELLOW = { 255, 230,   0, 255 };
-static const SDL_Color C_WALL   = {  33,  33, 222, 255 };
+static const SDL_Color C_YELLOW = { 255, 230, 0, 255 };
+static const SDL_Color C_WALL   = { 33, 33, 222, 255 };
 static const SDL_Color C_DOT    = { 255, 184, 174, 255 };
-static const SDL_Color C_FRIGHT = {  33,  33, 222, 255 };
+static const SDL_Color C_FRIGHT = { 33, 33, 222, 255 };
 
 static const SDL_Color GHOST_COLORS[GHOST_COUNT] = {
-    { 255,   0,   0, 255 },   /* Blinky */
-    { 255, 184, 255, 255 },   /* Pinky  */
-    {   0, 255, 255, 255 },   /* Inky   */
-    { 255, 184,  82, 255 },   /* Clyde  */
+    { 255, 0, 0, 255 },
+    { 255, 184, 255, 255 },
+    { 0, 255, 255, 255 },
+    { 255, 184, 82, 255 }
 };
 
 static void set_color(SDL_Renderer *r, SDL_Color c)
@@ -57,15 +57,16 @@ static void draw_text(SDL_Renderer *r, int x, int y, int scale,
 
     for (; *s; s++, x += (GLYPH_W + 1) * scale) {
         const unsigned char *gl = font_glyph(*s);
-        if (!gl) continue;
+        if (!gl)
+            continue;
 
         for (int row = 0; row < GLYPH_H; row++) {
             for (int col = 0; col < GLYPH_W; col++) {
                 if (gl[row] & (1 << (GLYPH_W - 1 - col))) {
                     fill_rect(r,
-                              x + col * scale,
-                              y + row * scale,
-                              scale, scale);
+                        x + col * scale,
+                        y + row * scale,
+                        scale, scale);
                 }
             }
         }
@@ -110,29 +111,23 @@ static void draw_maze(SDL_Renderer *r, const Game *g,
 
                 if (!is_wall(m, x, y - 1))
                     fill_rect(r, px, py, TILE, 3);
-
                 if (!is_wall(m, x, y + 1))
                     fill_rect(r, px, py + TILE - 3, TILE, 3);
-
                 if (!is_wall(m, x - 1, y))
                     fill_rect(r, px, py, 3, TILE);
-
                 if (!is_wall(m, x + 1, y))
                     fill_rect(r, px + TILE - 3, py, 3, TILE);
-
                 break;
 
             case TILE_DOT:
                 set_color(r, C_DOT);
-                fill_circle(r, px + TILE / 2,
-                            py + TILE / 2, 2);
+                fill_circle(r, px + TILE / 2, py + TILE / 2, 2);
                 break;
 
             case TILE_POWER:
                 if (((int)(t * 3.0)) & 1) {
                     set_color(r, C_DOT);
-                    fill_circle(r, px + TILE / 2,
-                                py + TILE / 2, 6);
+                    fill_circle(r, px + TILE / 2, py + TILE / 2, 6);
                 }
                 break;
 
@@ -143,7 +138,6 @@ static void draw_maze(SDL_Renderer *r, const Game *g,
     }
 }
 
-/* Вычисляет угол раскрытия рта Пакмана. */
 static float pacman_mouth_angle(double t, bool moving)
 {
     if (!moving)
@@ -155,7 +149,6 @@ static float pacman_mouth_angle(double t, bool moving)
     return openness * PACMAN_MOUTH_MAX;
 }
 
-/* Рисует Пакмана с заданным углом раскрытия рта. */
 static void draw_pacman(SDL_Renderer *r, int cx, int cy,
                         int rad, Dir facing, float half)
 {
@@ -180,6 +173,11 @@ static void draw_pacman(SDL_Renderer *r, int cx, int cy,
             SDL_RenderDrawPoint(r, cx + dx, cy + dy);
         }
     }
+}
+
+static void draw_life_icon(SDL_Renderer *r, int cx, int cy)
+{
+    draw_pacman(r, cx, cy, 6, DIR_RIGHT, 0.25f);
 }
 
 static void draw_ghost(SDL_Renderer *r, const Ghost *gh,
@@ -262,6 +260,12 @@ void render_game(SDL_Renderer *r, const Game *g, double t)
     snprintf(buf, sizeof buf, "SCORE %d", g->score);
     draw_text(r, 8, 6, 2, buf, C_WHITE);
 
+    /* Remaining lives */
+    for (int i = 0; i < g->lives; i++) {
+        int x = lw - 14 - i * 18;
+        draw_life_icon(r, x, HUD_TOP / 2);
+    }
+
     /* Game states */
     if (g->state == GS_MENU) {
         overlay(r, lw, lh, 160);
@@ -269,22 +273,22 @@ void render_game(SDL_Renderer *r, const Game *g, double t)
                          3, "PACMAN", C_YELLOW);
         draw_text_center(r, lw / 2, lh / 2 + 10,
                          2, "PRESS ENTER", C_WHITE);
-
-    } else if (g->state == GS_READY) {
+    }
+    else if (g->state == GS_READY) {
         draw_text_center(r, lw / 2, lh / 2 - 8,
                          2, "READY!", C_YELLOW);
-
-    } else if (g->state == GS_PAUSED) {
+    }
+    else if (g->state == GS_PAUSED) {
         overlay(r, lw, lh, 140);
         draw_text_center(r, lw / 2, lh / 2 - 8,
                          2, "PAUSED", C_WHITE);
-
-    } else if (g->state == GS_LEVEL_CLEAR) {
+    }
+    else if (g->state == GS_LEVEL_CLEAR) {
         overlay(r, lw, lh, 140);
         draw_text_center(r, lw / 2, lh / 2 - 8,
                          2, "YOU WIN!", C_YELLOW);
-
-    } else if (g->state == GS_GAME_OVER) {
+    }
+    else if (g->state == GS_GAME_OVER) {
         overlay(r, lw, lh, 160);
         draw_text_center(r, lw / 2, lh / 2 - 8,
                          2, "GAME OVER", C_WHITE);
