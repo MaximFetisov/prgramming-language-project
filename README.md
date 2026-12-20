@@ -103,11 +103,6 @@ pacman/
 [Посмотреть видео демонстрации Pacman (Google Drive)](https://drive.google.com/file/d/1KVDPxcsqZcQ6Ay9aLaxZftUXsquEWeEC/view?usp=drivesdk)
 
 ## Документация
-
-<<<<<<< Updated upstream
 - [docs/DESIGN.md](docs/DESIGN.md) — описание архитектуры, конечных автоматов, BFS и стратегий противников.
-=======
-- [docs/DESIGN.md](docs/DESIGN.md) — архитектура, конечные автоматы, BFS, стратегии противников, тестирование.
->>>>>>> Stashed changes
 
 - [docs/BUILD_AND_DEBUG.md](docs/BUILD_AND_DEBUG.md) — сборка, тесты, gdb, valgrind.
