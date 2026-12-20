@@ -65,6 +65,7 @@ make test-asan    # то же с AddressSanitizer + UBSan
 make valgrind     # то же под valgrind
 make gdb          # игра в отладчике
 ```
+Подробности — в [docs/BUILD_AND_DEBUG.md](docs/BUILD_AND_DEBUG.md).
 
 ## Управление
 
@@ -105,3 +106,5 @@ pacman/
 =======
 - [docs/DESIGN.md](docs/DESIGN.md) — архитектура, конечные автоматы, BFS, стратегии противников, тестирование.
 >>>>>>> Stashed changes
+
+- [docs/BUILD_AND_DEBUG.md](docs/BUILD_AND_DEBUG.md) — сборка, тесты, gdb, valgrind.
